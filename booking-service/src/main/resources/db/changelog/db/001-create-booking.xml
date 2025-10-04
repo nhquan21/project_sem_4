@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Sequence cho bookings và booking_seats -->
+    <changeSet id="001-create-sequences-bookings" author="nhQuan">
+        <createSequence sequenceName="bookings_generator" startValue="1" incrementBy="1"/>
+    </changeSet>
+    <!-- Bảng bookings -->
+    <changeSet id="002-create-bookings-table" author="nhQuan">
+        <createTable tableName="bookings">
+            <column name="id" type="bigint" defaultValueSequenceNext="bookings_generator">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="public_id" type="uuid">
+                <constraints  nullable="false" unique="true" />
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="showtime_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="varchar(20)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="total_price" type="numeric(10,2)" defaultValueNumeric="0.00"/>
+
+            <column name="confirmation_code" type="varchar(100)"/>
+
+            <column name="created_date" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="last_modified_date" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

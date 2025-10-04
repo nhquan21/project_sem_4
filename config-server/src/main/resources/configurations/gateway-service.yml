@@ -1,0 +1,55 @@
+server:
+  port: 8222
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8080/realms/nhQuan/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8080/realms/nhQuan
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users/**
+        - id: halls-service
+          uri: lb://halls-service
+          predicates:
+            - Path=/api/v1/halls/**
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/bookings/**
+        - id: booking-seats-service
+          uri: lb://booking-seats-service
+          predicates:
+            - Path=/api/v1/booking-seats/**
+        - id: movie-service
+          uri: lb://movie-service
+          predicates:
+            - Path=/api/v1/movies/**
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/v1/payments/**
+        - id: showtimes-service
+          uri: lb://showtimes-service
+          predicates:
+            - Path=/api/v1/showtimes/**
+        - id: seats-service
+          uri: lb://seats-service
+          predicates:
+            - Path=/api/v1/seats/**
+        - id: checkin-service
+          uri: lb://checkin-service
+          predicates:
+            - Path=/api/v1/checkin/**
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.security: DEBUG

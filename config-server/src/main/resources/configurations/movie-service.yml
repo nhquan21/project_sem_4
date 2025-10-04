@@ -1,0 +1,21 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: movie-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/movies_db
+  servlet:
+    multipart:
+      enabled: true
+      file-size-threshold: 2KB
+      max-file-size: 2048KB
+      max-request-size: 2048KB
+  mvc:
+    static-path-pattern: /images/**
+  web:
+    resources:
+      static-locations: classpath:/static/images/
+file:
+  upload-dir: ./images

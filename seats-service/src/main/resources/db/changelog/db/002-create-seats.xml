@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="1" author="nhQuan">
+        <createSequence sequenceName="seats_generator" startValue="1" incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="2" author="nhQuan">
+        <createTable tableName="seats">
+            <column name="id" type="bigint" defaultValueSequenceNext="seats_generator">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="hall_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="public_id" type="${uuidType}">
+                <constraints  nullable="false" unique="true" />
+            </column>
+            <column name="seat_number" type="varchar(10)" />
+            <column name="row_number" type="varchar(5)"/>
+            <column name="seat_type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="numeric(10,2)" defaultValueNumeric="0.00"/>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="position" type="VARCHAR(50)"/>
+            <column name="created_date" type="timestamp"/>
+            <column name="last_modified_date" type="timestamp"/>
+        </createTable>
+
+    </changeSet>
+</databaseChangeLog>
